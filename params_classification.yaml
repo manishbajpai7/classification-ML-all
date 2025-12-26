@@ -1,0 +1,30 @@
+pipeline:
+  type: classification
+  mode: training
+
+paths:
+  raw_data: data/classification_raw.csv
+  preprocessed_data: data/classification_processed.csv
+  feature_data: data/classification_features.csv
+
+artifacts:
+  base_path: artifacts/
+  model: artifacts/classification_model.pkl
+  preprocessor: artifacts/preprocessor.pkl
+  features: artifacts/classification_features.pkl
+
+reports:
+  evaluation: reports/classification_evaluation.json
+
+schema:
+  features:
+    - age
+    - income
+    - credit_score
+    - employed
+  target: target
+
+
+training:
+  test_size: 0.2
+  random_state: 42
